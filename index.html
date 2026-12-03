@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="Un memorama para jugar a solas o en compañía, con niveles y tarjetas personalizables.">
+  <title>Memorama — juega y combina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Memorama, inicio">
+        <span class="brand-mark" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span></span>
+        <span>memo<span class="brand-highlight">rama</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Un momento para jugar</div>
+    </header>
+
+    <section class="welcome view active" id="setup-view" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <div class="eyebrow"><span>✷</span> JUEGA A TU MANERA</div>
+        <h1 id="welcome-title">Pon a prueba<br>tu <span>memoria.</span></h1>
+        <p class="intro">Encuentra todas las parejas, juega a tu ritmo y dale tu propio estilo a las tarjetas.</p>
+        <div class="feature-row" aria-label="Características">
+          <span>♡ Para compartir</span><span>✦ 3 niveles</span><span>◷ A tu tiempo</span>
+        </div>
+      </div>
+
+      <section class="setup-card" aria-label="Configuración del juego">
+        <div class="setup-heading">
+          <div><span class="step-label">ANTES DE EMPEZAR</span><h2>Prepara tu partida</h2></div>
+          <span class="setup-icon" aria-hidden="true">🃏</span>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>¿Cuántas personas juegan?</legend>
+          <div class="segmented" role="group" aria-label="Modo de juego">
+            <button class="segment active" type="button" data-mode="solo" aria-pressed="true"><span>☝</span> Una persona</button>
+            <button class="segment" type="button" data-mode="duo" aria-pressed="false"><span>✌</span> Dos personas</button>
+          </div>
+        </fieldset>
+
+        <div class="names-row" id="names-row">
+          <label class="field-group name-field" for="player-one">Tu nombre<input id="player-one" type="text" maxlength="14" value="Jugador 1" autocomplete="off"></label>
+          <label class="field-group name-field second-name hidden" for="player-two">Persona 2<input id="player-two" type="text" maxlength="14" value="Jugador 2" autocomplete="off"></label>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Nivel de dificultad</legend>
+          <div class="level-options">
+            <button class="level-option active" type="button" data-level="1" aria-pressed="true"><strong>1</strong><span>Fácil</span><small>8 parejas</small></button>
+            <button class="level-option" type="button" data-level="2" aria-pressed="false"><strong>2</strong><span>Medio</span><small>12 parejas</small></button>
+            <button class="level-option" type="button" data-level="3" aria-pressed="false"><strong>3</strong><span>Experto</span><small>16 parejas</small></button>
+          </div>
+        </fieldset>
+
+        <fieldset class="field-group style-group">
+          <legend>Personaliza el reverso</legend>
+          <div class="theme-options" role="group" aria-label="Estilo de tarjetas">
+            <button class="theme-option theme-lilac active" type="button" data-theme="lilac" aria-label="Lila" aria-pressed="true"><span>✦</span></button>
+            <button class="theme-option theme-coral" type="button" data-theme="coral" aria-label="Coral" aria-pressed="false"><span>✿</span></button>
+            <button class="theme-option theme-mint" type="button" data-theme="mint" aria-label="Menta" aria-pressed="false"><span>❋</span></button>
+            <button class="theme-option theme-night" type="button" data-theme="night" aria-label="Noche" aria-pressed="false"><span>☾</span></button>
+            <span class="theme-caption" id="theme-caption">Lila soñador</span>
+          </div>
+        </fieldset>
+
+        <button class="start-button" id="start-button" type="button">Entrar al juego <span aria-hidden="true">→</span></button>
+        <p class="setup-footnote">Sin prisas: el tiempo cuenta solo mientras juegas.</p>
+      </section>
+    </section>
+
+    <section class="game-view view" id="game-view" aria-labelledby="game-title" hidden>
+      <div class="game-heading">
+        <div>
+          <button class="back-button" id="back-button" type="button">← <span>Configuración</span></button>
+          <h1 id="game-title">¡A encontrar parejas!</h1>
+          <p id="game-subtitle">Nivel 1 · 8 parejas</p>
+        </div>
+        <button class="restart-button" id="restart-button" type="button" aria-label="Reiniciar partida">↻ <span>Reiniciar</span></button>
+      </div>
+
+      <section class="scoreboard" id="scoreboard" aria-label="Marcador"></section>
+
+      <div class="board-meta"><span id="moves-label">Movimientos <strong>0</strong></span><span id="pairs-label">Parejas <strong>0 / 8</strong></span></div>
+      <section class="card-grid" id="card-grid" aria-label="Tablero de memorama"></section>
+      <p class="game-hint" id="game-hint">Voltea dos tarjetas y encuentra las que combinan.</p>
+    </section>
+
+    <footer class="page-footer"><span>Hecho para jugar un ratito <span aria-hidden="true">♡</span></span><span>MEMORAMA · 2024</span></footer>
+  </main>
+
+  <div class="celebration-overlay" id="celebration" aria-hidden="true">
+    <div class="celebration-content"><span class="celebration-spark">✦</span><span id="celebration-message">¡Pareja encontrada!</span><span class="celebration-spark">✦</span></div>
+  </div>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+    <div class="win-card">
+      <span class="win-emoji" aria-hidden="true">🏆</span>
+      <p class="eyebrow">¡PARTIDA COMPLETADA!</p>
+      <h2 id="win-title">¡Lo lograste!</h2>
+      <p id="win-summary"></p>
+      <div class="win-actions"><button class="start-button" id="play-again" type="button">Jugar otra vez <span aria-hidden="true">↻</span></button><button class="text-button" id="change-settings" type="button">Cambiar configuración</button></div>
+    </div>
+  </div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
